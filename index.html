@@ -138,19 +138,19 @@ audio{width:100%;margin-top:10px;border-radius:12px}
         <div class="step"><span class="n">٢</span><span>افتحه واكتب الأمرين دول (كل واحد لوحده واضغط Enter):</span></div>
       </div>
       <div class="fileline" style="direction:ltr">
-        <span class="f">pip install -U "yt-dlp[default]"</span>
+        <span class="f">pip install -U yt-dlp</span>
         <button class="ghost" id="copySetup1" type="button">انسخ</button>
       </div>
       <div class="fileline" style="direction:ltr">
-        <span class="f">pip install -U yt-dlp-apple-webkit-jsi</span>
+        <span class="f">pip uninstall -y yt-dlp-ejs yt-dlp-apple-webkit-jsi</span>
         <button class="ghost" id="copySetup2" type="button">انسخ</button>
       </div>
-      <div class="note">الأول بيثبّت أداة التحميل yt-dlp، والتاني بيثبّت حلّال تحديات يوتيوب اللي بيشتغل بمحرك أبل نفسه (سريع ومن غير برامج زيادة). لو كنت ثبّت qjs قبل كده مش مشكلة — سيبه.</div>
+      <div class="note">أول مرة؟ الأمر الأول بس يكفي. لو كنت نفّذت إعداد أقدم (فيه ejs أو webkit-jsi)، نفّذ الأمرين — التاني بيشيل الإضافات اللي كانت بتعلّق التحميل.</div>
       <button class="primary" id="setupDone" type="button">خلصت الإعداد</button>
     </div>
 
     <div id="dlCard" class="hidden">
-      <span class="lbl">لينك الفيديو من يوتيوب <small style="color:var(--muted)">(الإصدار ٦)</small></span>
+      <span class="lbl">لينك الفيديو من يوتيوب <small style="color:var(--muted)">(الإصدار ٧)</small></span>
       <div class="field">
         <input id="yt2Url" type="url" inputmode="url" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off">
         <button class="ghost" id="yt2Paste" type="button">الصق</button>
@@ -251,7 +251,7 @@ audio{width:100%;margin-top:10px;border-radius:12px}
 
   <div class="foot">
     <b>للاستخدام الشخصي.</b> حمّل بس الفيديوهات اللي من حقك تحمّلها.
-    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل». الإصدار ٦
+    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل». الإصدار ٧
   </div>
 
 </div>
@@ -291,18 +291,18 @@ const setupCard = $('#setupCard'), dlCard = $('#dlCard'), yt2Url = $('#yt2Url'),
 function setupVisible(show){
   setupCard.classList.toggle('hidden', !show);
   dlCard.classList.toggle('hidden', show);
-  try { localStorage.setItem('yh_setup3', show ? '' : '1'); } catch (e) {}
+  try { localStorage.setItem('yh_setup4', show ? '' : '1'); } catch (e) {}
 }
-try { if (localStorage.getItem('yh_setup3') === '1') setupVisible(false); } catch (e) {}
+try { if (localStorage.getItem('yh_setup4') === '1') setupVisible(false); } catch (e) {}
 
 $('#setupDone').addEventListener('click', () => setupVisible(false));
 $('#setupAgain').addEventListener('click', () => setupVisible(true));
 $('#copySetup1').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('pip install -U "yt-dlp[default]"'); $('#copySetup1').textContent = 'اتنسخ'; }
+  try { await navigator.clipboard.writeText('pip install -U yt-dlp'); $('#copySetup1').textContent = 'اتنسخ'; }
   catch (e) {}
 });
 $('#copySetup2').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('pip install -U yt-dlp-apple-webkit-jsi'); $('#copySetup2').textContent = 'اتنسخ'; }
+  try { await navigator.clipboard.writeText('pip uninstall -y yt-dlp-ejs yt-dlp-apple-webkit-jsi'); $('#copySetup2').textContent = 'اتنسخ'; }
   catch (e) {}
 });
 $('#yt2Paste').addEventListener('click', () => pasteInto(yt2Url));
