@@ -134,12 +134,17 @@ audio{width:100%;margin-top:10px;border-radius:12px}
       <div class="note" style="margin-top:0;margin-bottom:10px"><b>الإعداد مرة واحدة بس:</b></div>
       <div class="steps">
         <div class="step"><span class="n">١</span><span>ثبّت <a href="https://apps.apple.com/us/app/a-shell-mini/id1543537943" target="_blank" rel="noopener" style="color:var(--accent)"><b>a-Shell mini</b></a> من App Store.</span></div>
-        <div class="step"><span class="n">٢</span><span>افتحه واكتب الأمر ده واضغط Enter (بيحمّل أداة yt-dlp المفتوحة المصدر):</span></div>
+        <div class="step"><span class="n">٢</span><span>افتحه واكتب الأمرين دول (كل واحد لوحده واضغط Enter):</span></div>
       </div>
       <div class="fileline" style="direction:ltr">
-        <span class="f">pip install yt-dlp</span>
-        <button class="ghost" id="copySetup" type="button">انسخ</button>
+        <span class="f">pkg install qjs</span>
+        <button class="ghost" id="copySetup1" type="button">انسخ</button>
       </div>
+      <div class="fileline" style="direction:ltr">
+        <span class="f">pip install -U "yt-dlp[default]"</span>
+        <button class="ghost" id="copySetup2" type="button">انسخ</button>
+      </div>
+      <div class="note">الأمر الأول بيثبّت محرك JavaScript اللي يوتيوب بيطلبه دلوقتي، والتاني بيثبّت أداة التحميل yt-dlp وحلّال التحديات بتاعها. مرة واحدة بس.</div>
       <button class="primary" id="setupDone" type="button">خلصت الإعداد</button>
     </div>
 
@@ -285,15 +290,19 @@ const setupCard = $('#setupCard'), dlCard = $('#dlCard'), yt2Url = $('#yt2Url'),
 function setupVisible(show){
   setupCard.classList.toggle('hidden', !show);
   dlCard.classList.toggle('hidden', show);
-  try { localStorage.setItem('yh_setup', show ? '' : '1'); } catch (e) {}
+  try { localStorage.setItem('yh_setup2', show ? '' : '1'); } catch (e) {}
 }
-try { if (localStorage.getItem('yh_setup') === '1') setupVisible(false); } catch (e) {}
+try { if (localStorage.getItem('yh_setup2') === '1') setupVisible(false); } catch (e) {}
 
 $('#setupDone').addEventListener('click', () => setupVisible(false));
 $('#setupAgain').addEventListener('click', () => setupVisible(true));
-$('#copySetup').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('pip install yt-dlp'); $('#copySetup').textContent = 'اتنسخ'; }
-  catch (e) { setHint(yt2Hint, '', ''); }
+$('#copySetup1').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('pkg install qjs'); $('#copySetup1').textContent = 'اتنسخ'; }
+  catch (e) {}
+});
+$('#copySetup2').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('pip install -U "yt-dlp[default]"'); $('#copySetup2').textContent = 'اتنسخ'; }
+  catch (e) {}
 });
 $('#yt2Paste').addEventListener('click', () => pasteInto(yt2Url));
 yt2Url.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#dlVideo').click(); });
@@ -304,8 +313,8 @@ function launchDownload(audioOnly){
   const url = u.toString().replace(/'/g, '');
   const out = '~/Documents/%(title)s.%(ext)s';
   const cmd = audioOnly
-    ? `yt-dlp -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
-    : `yt-dlp -f "b[ext=mp4]/b" --no-playlist -o "${out}" '${url}'`;
+    ? `yt-dlp --js-runtimes quickjs -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
+    : `yt-dlp --js-runtimes quickjs -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
   setHint(yt2Hint, 'بيفتح a-Shell... لو مفيش حاجة حصلت، اتأكد إن a-Shell mini متثبت والإعداد خلص.', 'ok');
   window.location.href = ASHELL + encodeURIComponent(cmd);
 }
