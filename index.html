@@ -150,7 +150,7 @@ audio{width:100%;margin-top:10px;border-radius:12px}
     </div>
 
     <div id="dlCard" class="hidden">
-      <span class="lbl">لينك الفيديو من يوتيوب <small style="color:var(--muted)">(الإصدار ٤)</small></span>
+      <span class="lbl">لينك الفيديو من يوتيوب <small style="color:var(--muted)">(الإصدار ٥)</small></span>
       <div class="field">
         <input id="yt2Url" type="url" inputmode="url" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off">
         <button class="ghost" id="yt2Paste" type="button">الصق</button>
@@ -251,7 +251,7 @@ audio{width:100%;margin-top:10px;border-radius:12px}
 
   <div class="foot">
     <b>للاستخدام الشخصي.</b> حمّل بس الفيديوهات اللي من حقك تحمّلها.
-    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل». الإصدار ٤
+    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل». الإصدار ٥
   </div>
 
 </div>
@@ -314,8 +314,8 @@ function launchDownload(audioOnly){
   const url = u.toString().replace(/'/g, '');
   const out = '~/Documents/%(title)s.%(ext)s';
   const cmd = audioOnly
-    ? `yt-dlp --extractor-args "youtube:player_client=android" -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
-    : `yt-dlp --extractor-args "youtube:player_client=android" -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
+    ? `yt-dlp -v --extractor-args "youtube:player_client=android" -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
+    : `yt-dlp -v --extractor-args "youtube:player_client=android" -f "bv*+ba/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
   setHint(yt2Hint, 'بيفتح a-Shell... لو مفيش حاجة حصلت، اتأكد إن a-Shell mini متثبت والإعداد خلص.', 'ok');
   window.location.href = ASHELL + encodeURIComponent(cmd);
 }
