@@ -9,6 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="يوتيوب حمل">
+<meta http-equiv="Cache-Control" content="no-store">
 <meta name="description" content="نزّل فيديوهاتك من يوتيوب على تليفونك، وحوّل أي فيديو لصوت تبعته على واتس.">
 <style>
 :root{
@@ -137,19 +138,19 @@ audio{width:100%;margin-top:10px;border-radius:12px}
         <div class="step"><span class="n">٢</span><span>افتحه واكتب الأمرين دول (كل واحد لوحده واضغط Enter):</span></div>
       </div>
       <div class="fileline" style="direction:ltr">
-        <span class="f">pkg install qjs</span>
+        <span class="f">pip install -U "yt-dlp[default]"</span>
         <button class="ghost" id="copySetup1" type="button">انسخ</button>
       </div>
       <div class="fileline" style="direction:ltr">
-        <span class="f">pip install -U "yt-dlp[default]"</span>
+        <span class="f">pip install -U yt-dlp-apple-webkit-jsi</span>
         <button class="ghost" id="copySetup2" type="button">انسخ</button>
       </div>
-      <div class="note">الأمر الأول بيثبّت محرك JavaScript اللي يوتيوب بيطلبه دلوقتي، والتاني بيثبّت أداة التحميل yt-dlp وحلّال التحديات بتاعها. مرة واحدة بس.</div>
+      <div class="note">الأول بيثبّت أداة التحميل yt-dlp، والتاني بيثبّت حلّال تحديات يوتيوب اللي بيشتغل بمحرك أبل نفسه (سريع ومن غير برامج زيادة). لو كنت ثبّت qjs قبل كده مش مشكلة — سيبه.</div>
       <button class="primary" id="setupDone" type="button">خلصت الإعداد</button>
     </div>
 
     <div id="dlCard" class="hidden">
-      <span class="lbl">لينك الفيديو من يوتيوب</span>
+      <span class="lbl">لينك الفيديو من يوتيوب <small style="color:var(--muted)">(الإصدار ٤)</small></span>
       <div class="field">
         <input id="yt2Url" type="url" inputmode="url" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off">
         <button class="ghost" id="yt2Paste" type="button">الصق</button>
@@ -250,7 +251,7 @@ audio{width:100%;margin-top:10px;border-radius:12px}
 
   <div class="foot">
     <b>للاستخدام الشخصي.</b> حمّل بس الفيديوهات اللي من حقك تحمّلها.
-    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل».
+    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل». الإصدار ٤
   </div>
 
 </div>
@@ -290,18 +291,18 @@ const setupCard = $('#setupCard'), dlCard = $('#dlCard'), yt2Url = $('#yt2Url'),
 function setupVisible(show){
   setupCard.classList.toggle('hidden', !show);
   dlCard.classList.toggle('hidden', show);
-  try { localStorage.setItem('yh_setup2', show ? '' : '1'); } catch (e) {}
+  try { localStorage.setItem('yh_setup3', show ? '' : '1'); } catch (e) {}
 }
-try { if (localStorage.getItem('yh_setup2') === '1') setupVisible(false); } catch (e) {}
+try { if (localStorage.getItem('yh_setup3') === '1') setupVisible(false); } catch (e) {}
 
 $('#setupDone').addEventListener('click', () => setupVisible(false));
 $('#setupAgain').addEventListener('click', () => setupVisible(true));
 $('#copySetup1').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('pkg install qjs'); $('#copySetup1').textContent = 'اتنسخ'; }
+  try { await navigator.clipboard.writeText('pip install -U "yt-dlp[default]"'); $('#copySetup1').textContent = 'اتنسخ'; }
   catch (e) {}
 });
 $('#copySetup2').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText('pip install -U "yt-dlp[default]"'); $('#copySetup2').textContent = 'اتنسخ'; }
+  try { await navigator.clipboard.writeText('pip install -U yt-dlp-apple-webkit-jsi'); $('#copySetup2').textContent = 'اتنسخ'; }
   catch (e) {}
 });
 $('#yt2Paste').addEventListener('click', () => pasteInto(yt2Url));
@@ -313,8 +314,8 @@ function launchDownload(audioOnly){
   const url = u.toString().replace(/'/g, '');
   const out = '~/Documents/%(title)s.%(ext)s';
   const cmd = audioOnly
-    ? `yt-dlp --extractor-args "youtube:player_client=android" --js-runtimes quickjs -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
-    : `yt-dlp --extractor-args "youtube:player_client=android" --js-runtimes quickjs -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
+    ? `yt-dlp --extractor-args "youtube:player_client=android" -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
+    : `yt-dlp --extractor-args "youtube:player_client=android" -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
   setHint(yt2Hint, 'بيفتح a-Shell... لو مفيش حاجة حصلت، اتأكد إن a-Shell mini متثبت والإعداد خلص.', 'ok');
   window.location.href = ASHELL + encodeURIComponent(cmd);
 }
