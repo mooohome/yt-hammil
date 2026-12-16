@@ -313,8 +313,8 @@ function launchDownload(audioOnly){
   const url = u.toString().replace(/'/g, '');
   const out = '~/Documents/%(title)s.%(ext)s';
   const cmd = audioOnly
-    ? `yt-dlp --js-runtimes quickjs -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
-    : `yt-dlp --js-runtimes quickjs -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
+    ? `yt-dlp --extractor-args "youtube:player_client=android" --js-runtimes quickjs -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
+    : `yt-dlp --extractor-args "youtube:player_client=android" --js-runtimes quickjs -f "bv*+ba/b[ext=mp4]/b" --merge-output-format mp4 --no-playlist -o "${out}" '${url}'`;
   setHint(yt2Hint, 'بيفتح a-Shell... لو مفيش حاجة حصلت، اتأكد إن a-Shell mini متثبت والإعداد خلص.', 'ok');
   window.location.href = ASHELL + encodeURIComponent(cmd);
 }
