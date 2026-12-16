@@ -1,0 +1,17 @@
+Third-party software bundled with يوتيوب حمل
+=============================================
+
+lamejs 1.2.1
+- What: MP3 encoder in JavaScript (a port of the LAME encoder), used on-device
+  to convert a video's audio track to MP3. Runs entirely in the browser; no
+  audio or file ever leaves the phone.
+- Upstream: https://github.com/zhuker/lamejs (Alex Beregszaszi / zhuker)
+- License: LGPL (following the LAME project's licensing); LAME itself:
+  https://lame.sourceforge.io/ (LGPL). Encoder source is available at the
+  upstream repository.
+- File: lame.min.js
+- Pin: downloaded 2026-12-15 from cdnjs
+  (https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js)
+  SHA-256: 15d285e2587b3bdbfd18a68de6ce07cc074f7480a82c3815da2dc1c348ec6df4
+- Bundled locally (not loaded from a CDN at runtime) so no remote code is
+  fetched or executed when the app runs.

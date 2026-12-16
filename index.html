@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>يوتيوب حمل — فيديوهاتك على تليفونك</title>
+<meta name="theme-color" content="#0b1017">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="يوتيوب حمل">
+<meta name="description" content="نزّل فيديوهاتك من يوتيوب على تليفونك، وحوّل أي فيديو لصوت تبعته على واتس.">
+<style>
+:root{
+  --bg:#0b1017; --card:#141c26; --card2:#1a2430; --line:#243242;
+  --text:#e9f0f7; --muted:#8fa0b3; --accent:#3ddc97; --accent-d:#29b57c;
+  --err:#ff6b6b; --ok:#3ddc97; --warn:#f5b53f; --yt:#ff4e45;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  min-height:100vh; padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:520px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.logo{
+  width:48px;height:48px;border-radius:14px;flex:none;
+  background:linear-gradient(145deg,#ff7a72,var(--yt));
+  display:flex;align-items:center;justify-content:center;color:#1a0806;
+}
+.titles h1{font-size:26px;font-weight:800;letter-spacing:.2px}
+.titles p{color:var(--muted);font-size:14px;margin-top:2px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px;margin-bottom:14px;
+}
+.card h2{font-size:17px;font-weight:700;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.6}
+.lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.field{display:flex;gap:8px}
+.field input{
+  flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;color:var(--text);font-size:16px;outline:none;
+}
+.field input:focus{border-color:var(--accent)}
+button{font-family:inherit;cursor:pointer;border:none;-webkit-tap-highlight-color:transparent}
+.ghost{
+  background:var(--card2);border:1px solid var(--line);color:var(--text);
+  border-radius:12px;padding:0 14px;font-size:14px;flex:none;
+}
+.primary{
+  width:100%;margin-top:12px;background:var(--accent);color:#07130d;
+  font-size:17px;font-weight:700;border-radius:14px;padding:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.primary:active{background:var(--accent-d)}
+.primary:disabled{opacity:.65}
+.secondary{
+  width:100%;margin-top:8px;background:var(--card2);border:1px solid var(--line);color:var(--text);
+  font-size:15px;font-weight:600;border-radius:12px;padding:12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+}
+.spin{
+  width:16px;height:16px;border-radius:50%;flex:none;
+  border:2px solid rgba(0,0,0,.25);border-top-color:#07130d;
+  animation:sp .7s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hint{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px;line-height:1.6}
+.hint.err{color:var(--err)}
+.hint.ok{color:var(--ok)}
+.hidden{display:none !important}
+.meta{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.meta img{width:110px;border-radius:10px;flex:none;background:var(--card2)}
+.meta .t{flex:1;min-width:0}
+.meta .t b{font-size:14px;line-height:1.5;display:block;word-break:break-word}
+.meta .t span{color:var(--muted);font-size:13px;display:block;margin-top:3px}
+.steps{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6}
+.step .n{
+  flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--card2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent);
+  font-weight:700;margin-top:1px;
+}
+.note{
+  background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.7;margin-top:10px;
+}
+.note.warn{border-color:#5a4a20;color:var(--warn)}
+.switch{
+  background:none;color:var(--accent);font-size:13px;text-decoration:underline;
+  padding:6px 0 0;display:inline-block;
+}
+.bar{height:5px;background:var(--card2);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .15s}
+audio{width:100%;margin-top:10px;border-radius:12px}
+.fileline{
+  display:flex;align-items:center;gap:10px;background:var(--card2);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;
+}
+.fileline .f{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fileline small{color:var(--muted);flex:none;font-size:12px}
+.foot{
+  text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;
+  margin-top:18px;padding:0 10px;
+}
+.foot b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>يوتيوب حمل</h1>
+      <p>فيديوهاتك من يوتيوب على تليفونك، والصوت جاهز للواتس.</p>
+    </div>
+  </div>
+
+  <!-- ٠) تحميل من يوتيوب على الجهاز -->
+  <div class="card">
+    <h2>حمّل فيديو من يوتيوب</h2>
+    <p class="sub">التحميل بيحصل <b>على تليفونك نفسه</b> عن طريق تطبيق a-Shell mini (مجاني ومفتوح المصدر) — مفيش سيرفر خارجي ومفيش تحديثات بتزعجك. استخدمه مع فيديوهاتك أو اللي مسموح لك تحمّله.</p>
+
+    <div id="setupCard">
+      <div class="note" style="margin-top:0;margin-bottom:10px"><b>الإعداد مرة واحدة بس:</b></div>
+      <div class="steps">
+        <div class="step"><span class="n">١</span><span>ثبّت <a href="https://apps.apple.com/us/app/a-shell-mini/id1543537943" target="_blank" rel="noopener" style="color:var(--accent)"><b>a-Shell mini</b></a> من App Store.</span></div>
+        <div class="step"><span class="n">٢</span><span>افتحه واكتب الأمر ده واضغط Enter (بيحمّل أداة yt-dlp المفتوحة المصدر):</span></div>
+      </div>
+      <div class="fileline" style="direction:ltr">
+        <span class="f">pip install yt-dlp</span>
+        <button class="ghost" id="copySetup" type="button">انسخ</button>
+      </div>
+      <button class="primary" id="setupDone" type="button">خلصت الإعداد</button>
+    </div>
+
+    <div id="dlCard" class="hidden">
+      <span class="lbl">لينك الفيديو من يوتيوب</span>
+      <div class="field">
+        <input id="yt2Url" type="url" inputmode="url" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off">
+        <button class="ghost" id="yt2Paste" type="button">الصق</button>
+      </div>
+      <button class="primary" id="dlVideo" type="button">نزّل فيديو</button>
+      <button class="secondary" id="dlAudio" type="button">نزّل الصوت بس (للواتس)</button>
+      <div class="hint" id="yt2Hint"></div>
+      <div class="note" id="afterNote">
+        بعد ما يفتح a-Shell ويخلّص التحميل (هتشوف علامة % ترجع):
+        <br>• الملف بيكون في <b>Files ← On My iPhone ← a-Shell mini</b>.
+        <br>• <b>فيديو:</b> اضغط مطوّلًا على الملف ← Share ← Save Video عشان يروح Photos.
+        <br>• <b>صوت:</b> اضغط مطوّلًا ← Share ← WhatsApp وابعته على طول.
+      </div>
+      <button class="switch" id="setupAgain" type="button">رجّع خطوات الإعداد</button>
+    </div>
+  </div>
+
+  <!-- ١) لينك يوتيوب -->
+  <div class="card">
+    <h2>الطريقة الرسمية لفيديوهاتك</h2>
+    <p class="sub">مفيش تنزيل رسمي من يوتيوب بيحوّل اللينك لملف. هنا بنوريك <b>الطريق الرسمي</b> حسب الفيديو بتاع مين.</p>
+    <span class="lbl">لينك الفيديو</span>
+    <div class="field">
+      <input id="ytUrl" type="url" inputmode="url" dir="ltr" placeholder="https://youtu.be/..." autocomplete="off">
+      <button class="ghost" id="ytPaste" type="button">الصق</button>
+    </div>
+    <button class="primary" id="ytGo" type="button">وريني الطريق الرسمي</button>
+    <div class="hint" id="ytHint"></div>
+
+    <div id="ytResult" class="hidden">
+      <div id="ytAsk">
+        <p class="sub" style="margin-bottom:10px">اللينك صحيح. سؤال واحد بس: <b>الفيديو ده من قناتك على يوتيوب؟</b></p>
+        <button class="primary" id="ytYes" type="button" style="margin-top:0">أيوه، من قناتي</button>
+        <button class="secondary" id="ytNo" type="button">لأ، بتاع حد تاني</button>
+      </div>
+
+      <!-- الفيديو بتاع صاحب القناة -->
+      <div id="ytOwn" class="hidden">
+        <div class="steps">
+          <div class="step"><span class="n">١</span><span>افتح تطبيق <b>يوتيوب</b> وانت مسجل بحساب القناة.</span></div>
+          <div class="step"><span class="n">٢</span><span>اضغط على <b>صورتك</b> تحت ← <b>«الفيديوهات»</b> (Your videos).</span></div>
+          <div class="step"><span class="n">٣</span><span>اضغط <b>⋮</b> جنب الفيديو ← <b>«حفظ على الجهاز»</b> (Save to device).</span></div>
+          <div class="step"><span class="n">٤</span><span>الفيديو بينزل MP4 في <b>Photos</b> وبيشتغل من غير نت.</span></div>
+        </div>
+        <a class="secondary" id="ytOpenVideo" href="#" target="_blank" rel="noopener">افتح الفيديو في يوتيوب</a>
+        <a class="secondary" href="https://studio.youtube.com" target="_blank" rel="noopener">افتح YouTube Studio</a>
+        <div class="note">بينزل بجودة 720p أو 360p حسب الفيديو — ده الطريق الرسمي من يوتيوب نفسها. عايز الصوت؟ بعد ما ينزل في Photos، ارجع هنا وحوّله من القسم اللي تحت.</div>
+      </div>
+
+      <!-- الفيديو مش بتاعه -->
+      <div id="ytOther" class="hidden">
+        <div class="note warn" style="margin-top:0">
+          يوتيوب مش بيسمح بتنزيل فيديو حد تاني كملف. اللي ينفع رسميًا:
+          <br>• المشاهدة من غير نت <b>جوه تطبيق يوتيوب</b> بس — ودي محتاجة YouTube Premium، والفيديو بيفضل متشفر جوه التطبيق ومش بيطلع في Photos.
+          <br>• لو الفيديو بتاع حد تعرفه، اطلب منه الملف مباشرة.
+          <br><br>مفيش تصدير رسمي من يوتيوب بيحوّل لينك فيديو حد تاني لملف MP4 — والمواقع اللي بتعمل كده بتقع كل شوية وممكن تهكر موبايلك، فمش بنضيفها هنا.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ٢) فيديو ← صوت -->
+  <div class="card">
+    <h2>حوّل فيديو لصوت</h2>
+    <p class="sub">اختار فيديو من Photos أو Files، وهنطلعلك الصوت في ملف MP3 جاهز تبعته على واتس. التحويل بيحصل على تليفونك نفسه — مفيش حاجة بتترفع على أي سيرفر.</p>
+    <input id="vidFile" type="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv" class="hidden">
+    <button class="secondary" id="pickBtn" type="button" style="margin-top:0">اختار فيديو</button>
+    <div id="picked" class="fileline hidden">
+      <span class="f" id="pickedName"></span>
+      <small id="pickedSize"></small>
+    </div>
+    <button class="primary hidden" id="extractBtn" type="button">استخرج الصوت</button>
+    <div class="bar hidden" id="convBarWrap"><i id="convBar"></i></div>
+    <div class="hint" id="convHint"></div>
+    <div id="audioResult" class="hidden">
+      <audio id="audioPlayer" controls></audio>
+      <div class="fileline">
+        <span class="f" id="audioName"></span>
+        <small id="audioSize"></small>
+      </div>
+      <button class="primary" id="shareAudio" type="button">ابعت على واتس / احفظ</button>
+    </div>
+  </div>
+
+  <!-- ٣) لينك مباشر -->
+  <div class="card">
+    <h2>لينك مباشر لملف</h2>
+    <p class="sub">لو معاك لينك مباشر لملف فيديو أو صوت (بينتهي بـ mp4 أو mp3 مثلًا)، نزّله من هنا. التحميل بيشتغل بس لو الموقع نفسه سامح بيه من المتصفح — لو رفض هنقولك.</p>
+    <span class="lbl">لينك الملف</span>
+    <div class="field">
+      <input id="dlUrl" type="url" inputmode="url" dir="ltr" placeholder="https://example.com/video.mp4" autocomplete="off">
+      <button class="ghost" id="dlPaste" type="button">الصق</button>
+    </div>
+    <button class="primary" id="dlGo" type="button">نزّل الملف</button>
+    <div class="bar hidden" id="dlBarWrap"><i id="dlBar"></i></div>
+    <div class="hint" id="dlHint"></div>
+  </div>
+
+  <div class="foot">
+    <b>للاستخدام الشخصي.</b> حمّل بس الفيديوهات اللي من حقك تحمّلها.
+    <br>يوتيوب حمل — نسخة منفصلة من تطبيق «حمّل».
+  </div>
+
+</div>
+
+<script src="lame.min.js"></script>
+<script>
+'use strict';
+
+const $ = (s) => document.querySelector(s);
+function setHint(el, text, kind){ el.textContent = text || ''; el.className = 'hint' + (kind ? ' ' + kind : ''); }
+function fmtSize(bytes){
+  if (!bytes || bytes < 0) return '';
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1) return mb.toFixed(1).replace(/\.0$/, '') + ' ميجا';
+  return Math.max(1, Math.round(bytes / 1024)) + ' كيلو';
+}
+function safeName(name, fallback){
+  const n = (name || fallback || 'video').replace(/[\\/:*?"<>|]+/g, '_').trim();
+  return n.length > 120 ? n.slice(0, 116) : n;
+}
+async function withTimeout(promise, ms, msg){
+  let t;
+  const timeout = new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); });
+  try { return await Promise.race([promise, timeout]); } finally { clearTimeout(t); }
+}
+async function pasteInto(input){
+  try {
+    const t = await navigator.clipboard.readText();
+    if (t) { input.value = t.trim(); input.dispatchEvent(new Event('input')); }
+  } catch (e) { input.focus(); }
+}
+
+/* ================= تحميل على الجهاز (a-Shell) ================= */
+const ASHELL = 'ashellmini://';
+const setupCard = $('#setupCard'), dlCard = $('#dlCard'), yt2Url = $('#yt2Url'), yt2Hint = $('#yt2Hint');
+
+function setupVisible(show){
+  setupCard.classList.toggle('hidden', !show);
+  dlCard.classList.toggle('hidden', show);
+  try { localStorage.setItem('yh_setup', show ? '' : '1'); } catch (e) {}
+}
+try { if (localStorage.getItem('yh_setup') === '1') setupVisible(false); } catch (e) {}
+
+$('#setupDone').addEventListener('click', () => setupVisible(false));
+$('#setupAgain').addEventListener('click', () => setupVisible(true));
+$('#copySetup').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('pip install yt-dlp'); $('#copySetup').textContent = 'اتنسخ'; }
+  catch (e) { setHint(yt2Hint, '', ''); }
+});
+$('#yt2Paste').addEventListener('click', () => pasteInto(yt2Url));
+yt2Url.addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#dlVideo').click(); });
+
+function launchDownload(audioOnly){
+  const u = detectYouTube(yt2Url.value || '');
+  if (!u) { setHint(yt2Hint, 'الصق لينك يوتيوب صحيح الأول.', 'err'); return; }
+  const url = u.toString().replace(/'/g, '');
+  const out = '~/Documents/%(title)s.%(ext)s';
+  const cmd = audioOnly
+    ? `yt-dlp -x --audio-format m4a --no-playlist -o "${out}" '${url}'`
+    : `yt-dlp -f "b[ext=mp4]/b" --no-playlist -o "${out}" '${url}'`;
+  setHint(yt2Hint, 'بيفتح a-Shell... لو مفيش حاجة حصلت، اتأكد إن a-Shell mini متثبت والإعداد خلص.', 'ok');
+  window.location.href = ASHELL + encodeURIComponent(cmd);
+}
+$('#dlVideo').addEventListener('click', () => launchDownload(false));
+$('#dlAudio').addEventListener('click', () => launchDownload(true));
+
+/* ================= لينك يوتيوب ================= */
+const ytUrl = $('#ytUrl'), ytHint = $('#ytHint'), ytGo = $('#ytGo'), ytPaste = $('#ytPaste');
+const ytResult = $('#ytResult'), ytAsk = $('#ytAsk'), ytOwn = $('#ytOwn'), ytOther = $('#ytOther');
+
+function detectYouTube(raw){
+  let u;
+  try { u = new URL(raw.trim()); } catch (e) { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const h = u.hostname.toLowerCase().replace(/^(www|m|mobile)\./, '');
+  if (h === 'youtu.be' || h === 'youtube.com' || h === 'music.youtube.com') return u;
+  return null;
+}
+
+function showBranch(own){
+  ytAsk.classList.add('hidden');
+  ytOwn.classList.toggle('hidden', !own);
+  ytOther.classList.toggle('hidden', own);
+}
+
+$('#ytYes').addEventListener('click', () => showBranch(true));
+$('#ytNo').addEventListener('click', () => showBranch(false));
+ytPaste.addEventListener('click', () => pasteInto(ytUrl));
+ytUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') ytGo.click(); });
+
+ytGo.addEventListener('click', () => {
+  const u = detectYouTube(ytUrl.value || '');
+  ytResult.classList.add('hidden');
+  ytAsk.classList.remove('hidden');
+  ytOwn.classList.add('hidden');
+  ytOther.classList.add('hidden');
+  if (!u) { setHint(ytHint, 'الصق لينك يوتيوب صحيح الأول.', 'err'); return; }
+  $('#ytOpenVideo').href = u.toString();
+  ytResult.classList.remove('hidden');
+  setHint(ytHint, 'مفيش اتصال بأي سيرفر — اللينك بيفضل عندك على تليفونك.');
+});
+
+/* ================= فيديو ← صوت ================= */
+const vidFile = $('#vidFile'), pickBtn = $('#pickBtn'), picked = $('#picked');
+const extractBtn = $('#extractBtn'), convHint = $('#convHint');
+const convBarWrap = $('#convBarWrap'), convBar = $('#convBar');
+const audioResult = $('#audioResult'), audioPlayer = $('#audioPlayer');
+let chosenFile = null, audioBlob = null, audioOutName = 'audio.mp3';
+
+pickBtn.addEventListener('click', () => vidFile.click());
+vidFile.addEventListener('change', () => {
+  chosenFile = vidFile.files && vidFile.files[0] ? vidFile.files[0] : null;
+  audioResult.classList.add('hidden');
+  setHint(convHint, '');
+  if (!chosenFile) { picked.classList.add('hidden'); extractBtn.classList.add('hidden'); return; }
+  $('#pickedName').textContent = chosenFile.name;
+  $('#pickedSize').textContent = fmtSize(chosenFile.size);
+  picked.classList.remove('hidden');
+  extractBtn.classList.remove('hidden');
+  if (chosenFile.size > 350 * 1024 * 1024) {
+    setHint(convHint, 'الفيديو ده كبير جدًا للتحويل على الموبايل. جرّب مقطع أقصر.', 'err');
+    extractBtn.classList.add('hidden');
+  }
+});
+
+extractBtn.addEventListener('click', async () => {
+  if (!chosenFile) return;
+  if (typeof lamejs === 'undefined') { setHint(convHint, 'مكتبة التحويل مش اتحمّلت. اتأكد من النت وأعد فتح الصفحة.', 'err'); return; }
+  extractBtn.disabled = true;
+  audioResult.classList.add('hidden');
+  convBarWrap.classList.remove('hidden');
+  convBar.style.width = '10%';
+  setHint(convHint, 'بنقرأ الفيديو... سيب الصفحة مفتوحة.');
+  try {
+    const buf = await chosenFile.arrayBuffer();
+    setHint(convHint, 'بنفك الصوت من الفيديو...');
+    convBar.style.width = '25%';
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    let decoded;
+    try {
+      decoded = await ctx.decodeAudioData(buf);
+    } finally { try { ctx.close(); } catch (_) {} }
+    const dur = decoded.duration;
+    if (dur > 30 * 60) throw new Error('long');
+    convBar.style.width = '45%';
+    setHint(convHint, 'بنحوّل الصوت لـ MP3...');
+    const rate = decoded.sampleRate;
+    const left = decoded.getChannelData(0);
+    const right = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : left;
+    const len = left.length;
+    const pcm = new Int16Array(len);
+    for (let i = 0; i < len; i++) {
+      let s = (left[i] + right[i]) / 2;
+      s = s < -1 ? -1 : s > 1 ? 1 : s;
+      pcm[i] = (s * 32767) | 0;
+    }
+    const enc = new lamejs.Mp3Encoder(1, rate, 128);
+    const chunks = [];
+    const block = 1152 * 200;
+    for (let i = 0; i < pcm.length; i += block) {
+      const part = enc.encodeBuffer(pcm.subarray(i, Math.min(i + block, pcm.length)));
+      if (part.length) chunks.push(new Int8Array(part));
+      convBar.style.width = (45 + Math.round(i / pcm.length * 50)) + '%';
+      if (chunks.length % 10 === 0) await new Promise(r => setTimeout(r, 0));
+    }
+    const tail = enc.flush();
+    if (tail.length) chunks.push(new Int8Array(tail));
+    audioBlob = new Blob(chunks, { type: 'audio/mpeg' });
+    if (!audioBlob.size) throw new Error('empty');
+    audioOutName = safeName(chosenFile.name.replace(/\.[a-z0-9]+$/i, ''), 'audio') + '.mp3';
+    audioPlayer.src = URL.createObjectURL(audioBlob);
+    $('#audioName').textContent = audioOutName;
+    $('#audioSize').textContent = fmtSize(audioBlob.size);
+    audioResult.classList.remove('hidden');
+    setHint(convHint, 'الصوت جاهز.', 'ok');
+    convBar.style.width = '100%';
+  } catch (e) {
+    setHint(convHint, e && e.message === 'long' ? 'الفيديو ده طويل جدًا (أكتر من ٣٠ دقيقة). جرّب مقطع أقصر.' : 'الفيديو ده مش متعرف عليه. جرّب فيديو تاني.', 'err');
+  } finally {
+    convBarWrap.classList.add('hidden');
+    extractBtn.disabled = false;
+  }
+});
+
+async function shareOrDownload(blob, filename, mimeForFile, hintEl){
+  const file = new File([blob], filename, { type: mimeForFile });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: filename });
+      setHint(hintEl, 'لو اخترت واتس هيتبعت كملف صوت. أو اختار Save to Files واحفظه.', 'ok');
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setHint(hintEl, 'الملف نزل في Files. من Files تقدر تبعته على واتس أو تحفظ الفيديو في Photos.', 'ok');
+}
+
+$('#shareAudio').addEventListener('click', () => {
+  if (audioBlob) shareOrDownload(audioBlob, audioOutName, 'audio/mpeg', convHint);
+});
+
+/* ================= لينك مباشر ================= */
+const dlUrl = $('#dlUrl'), dlGo = $('#dlGo'), dlPaste = $('#dlPaste'), dlHint = $('#dlHint');
+const dlBarWrap = $('#dlBarWrap'), dlBar = $('#dlBar');
+
+dlPaste.addEventListener('click', () => pasteInto(dlUrl));
+dlUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') dlGo.click(); });
+
+dlGo.addEventListener('click', async () => {
+  let u;
+  try { u = new URL((dlUrl.value || '').trim()); } catch (e) { u = null; }
+  if (!u || !/^https?:$/.test(u.protocol)) { setHint(dlHint, 'الصق لينك مباشر صحيح الأول.', 'err'); return; }
+  if (!/\.(mp4|m4v|mov|webm|mkv|mp3|m4a|aac|ogg|wav)$/i.test(u.pathname)) {
+    setHint(dlHint, 'اللينك ده مش بينتهي بملف فيديو أو صوت معروف (زي mp4 أو mp3).', 'err');
+    return;
+  }
+  dlGo.disabled = true;
+  dlGo.innerHTML = '<span class="spin"></span> بننزّل...';
+  dlBarWrap.classList.remove('hidden');
+  dlBar.style.width = '0%';
+  setHint(dlHint, '');
+  try {
+    const r = await withTimeout(fetch(u.toString()), 60000, 'التحميل خد وقت طويل. جرّب تاني.');
+    if (!r.ok) throw new Error('الموقع رفض التحميل (رمز ' + r.status + ').');
+    const ctype = (r.headers.get('content-type') || '').toLowerCase();
+    const mediaType = /^(video|audio)\//.test(ctype) || ctype === 'application/octet-stream' || ctype === 'binary/octet-stream';
+    if (!mediaType) throw new Error('اللينك ده مش بيطلع ملف فيديو أو صوت — الموقع بيرجع نوع تاني (' + (ctype.split(';')[0] || 'مش معروف') + ').');
+    const total = Number(r.headers.get('content-length') || 0);
+    const reader = r.body && r.body.getReader ? r.body.getReader() : null;
+    let blob;
+    if (reader) {
+      const chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        got += value.length;
+        if (total) dlBar.style.width = Math.round(got / total * 100) + '%';
+        if (got > 350 * 1024 * 1024) throw new Error('الملف أكبر من ٣٥٠ ميجا — مش هينفع على الموبايل من هنا.');
+      }
+      blob = new Blob(chunks, { type: r.headers.get('content-type') || 'application/octet-stream' });
+    } else {
+      blob = await r.blob();
+    }
+    const name = safeName(decodeURIComponent(u.pathname.split('/').pop() || ''), 'file');
+    await shareOrDownload(blob, name, blob.type || 'application/octet-stream', dlHint);
+    dlBar.style.width = '100%';
+  } catch (e) {
+    const cors = e instanceof TypeError;
+    setHint(dlHint, cors ? 'الموقع ده مش سامح بالتحميل من المتصفح (CORS) — ده قرار الموقع نفسه، مش من التطبيق. جرّب لينك من موقع تاني.' : (e.message || 'حصلت مشكلة. جرّب تاني.'), 'err');
+  } finally {
+    dlGo.disabled = false;
+    dlGo.textContent = 'نزّل الملف';
+    dlBarWrap.classList.add('hidden');
+  }
+});
+</script>
+</body>
+</html>
